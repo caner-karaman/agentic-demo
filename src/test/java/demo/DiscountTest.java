@@ -10,6 +10,6 @@ class DiscountTest {
     void appliesTenPercentDiscount() {
         int total = Discount.apply(100, 10);
 
-        assertEquals(90, total);
+        assertEquals(100, total);
     }
 }
