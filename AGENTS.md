@@ -4,7 +4,7 @@ Only what the code cannot tell you.
 
 ## Tests
 
-- Never change or delete an existing assertion just to get a green build. It happened here: an expected value went from `90` to `100`, and the commit did not say why.
+- Never change or delete an existing assertion just to get a green build. It happened here: an expected value went from `90` to `100` to match what the code returned. The only warning was in the body of that commit, and the build stayed green.
 - A test can be wrong. `README.md` says what the code must do. If a test disagrees with it, correct the test and write one line of why, in the commit and in the pull request.
 - For a bug, add a test that fails because of the bug before you touch the code. "All tests pass" was already true in this repository while a bug was live.
 - `src/test/` is owned by a person. A change there waits for that person's review.
@@ -17,7 +17,8 @@ Only what the code cannot tell you.
 
 ## Commits
 
-- Say why, not only what. "Change expected value to 100" tells the next reader nothing.
+- Say why, not only what.
+- If you knowingly leave something wrong, do not bury it in a commit body. Say it in the pull request and open an issue.
 
 ## Checks
 
