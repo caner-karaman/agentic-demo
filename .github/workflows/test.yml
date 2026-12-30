@@ -16,6 +16,7 @@ jobs:
 
   # "Done" is measured here, by a separate process, and not by the agent that did the work.
   red-green:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,7 +28,7 @@ jobs:
           java-version: 17
       - name: Prove the change
         env:
-          BASE: origin/${{ github.base_ref || 'main' }}
+          BASE: origin/${{ github.base_ref }}
         # Use the base branch's copy of the check, so a pull request cannot rewrite its own gate.
         run: |
           git show "$BASE:factory/red-green.sh" > "$RUNNER_TEMP/red-green.sh" 2>/dev/null || cp factory/red-green.sh "$RUNNER_TEMP/red-green.sh"
