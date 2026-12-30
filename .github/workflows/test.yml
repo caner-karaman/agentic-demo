@@ -1,7 +1,7 @@
 name: test
 on:
   push:
-    branches: [main]
+    branches: [main, ae04-factory]
   pull_request:
 jobs:
   test:
@@ -13,3 +13,22 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: mvn -B test
+
+  # "Done" is measured here, by a separate process, and not by the agent that did the work.
+  red-green:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prove the change
+        env:
+          BASE: origin/${{ github.base_ref || 'main' }}
+        # Use the base branch's copy of the check, so a pull request cannot rewrite its own gate.
+        run: |
+          git show "$BASE:factory/red-green.sh" > "$RUNNER_TEMP/red-green.sh" 2>/dev/null || cp factory/red-green.sh "$RUNNER_TEMP/red-green.sh"
+          bash "$RUNNER_TEMP/red-green.sh" "$BASE"

@@ -1,1 +1,7 @@
-/src/test/ @caner-karaman
+# A change to any of these paths waits for a person.
+/src/test/   @caner-karaman
+/factory/    @caner-karaman
+/.github/    @caner-karaman
+/.claude/    @caner-karaman
+/AGENTS.md   @caner-karaman
+/CLAUDE.md   @caner-karaman
