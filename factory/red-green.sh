@@ -62,7 +62,7 @@ test_names() {
 
 # Lines that switch a test off (@Disabled, @Ignore, assumeTrue(false)) at a given commit.
 DISABLED_RE='(@|\.)(Disabled|Ignore)|assumeTrue\(false'
-disabled_lines() { git grep -h -E "$DISABLED_RE" "$1" -- src/test 2>/dev/null | sed 's/^[ \t]*//' | sort; }
+disabled_lines() { git grep -h -E "$DISABLED_RE" "$1" -- src/test 2>/dev/null | sed 's/^[[:space:]]*//' | sort; }
 
 test_names "$BASE" > "$WORK/base.names"
 test_names HEAD    > "$WORK/head.names"
