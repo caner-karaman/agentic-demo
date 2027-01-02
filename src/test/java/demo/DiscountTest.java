@@ -14,6 +14,22 @@ class DiscountTest {
     }
 
     @Test
+    void takesPercentOffTotal() {
+        assertEquals(90, Discount.apply(100, 10));
+        assertEquals(150, Discount.apply(200, 25));
+    }
+
+    @Test
+    void roundsPercentDiscountDown() {
+        assertEquals(90, Discount.apply(99, 10));
+    }
+
+    @Test
+    void takesPercentOffLargeTotal() {
+        assertEquals(1_800_000_000, Discount.apply(2_000_000_000, 10));
+    }
+
+    @Test
     void noDiscountBelowThreeItems() {
         assertEquals(100, Discount.forQuantity(100, 1));
         assertEquals(100, Discount.forQuantity(100, 2));
