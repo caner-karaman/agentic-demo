@@ -3,7 +3,7 @@ package demo;
 public class Discount {
 
     public static int apply(int total, int percent) {
-        return total - total * (percent / 100);
+        return total - (int) ((long) total * percent / 100);
     }
 
     public static int forQuantity(int total, int quantity) {
